@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmad Rifqi Abdillah — Resume</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary: #1a365d;
+  --primary-light: #2b4c7e;
+  --accent: #319795;
+  --accent-soft: #e6fffa;
+  --text: #2d3748;
+  --text-light: #718096;
+  --bg: #ffffff;
+  --bg-card: #ffffff;
+  --bg-alt: #f7fafc;
+  --border: #e2e8f0;
+  --shadow: 0 1px 4px rgba(0,0,0,0.06);
+  --radius: 8px;
+  --header-bg: #1a365d;
+  --header-text: #ffffff;
+  --header-text-muted: #cbd5e0;
+}
+
+html.dark {
+  --primary: #63b3ed;
+  --primary-light: #90cdf4;
+  --accent: #4fd1c5;
+  --accent-soft: #1a365d;
+  --text: #e2e8f0;
+  --text-light: #a0aec0;
+  --bg: #0f172a;
+  --bg-card: #1a202c;
+  --bg-alt: #1e293b;
+  --border: #2d3748;
+  --shadow: 0 1px 4px rgba(0,0,0,0.3);
+  --header-bg: #0b1a30;
+  --header-text: #e2e8f0;
+  --header-text-muted: #a0aec0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+  background: var(--bg-alt);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background .25s, color .25s;
+}
+
+/* Toolbar */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 24px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.toolbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: .85rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all .2s;
+}
+
+.toolbar button:hover {
+  background: var(--bg-alt);
+  border-color: var(--text-light);
+}
+
+.toolbar .btn-primary {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.toolbar .btn-primary:hover {
+  opacity: .9;
+}
+
+/* Container */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* Resume card */
+.resume {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* Header */
+.header {
+  background: var(--header-bg);
+  color: var(--header-text);
+  padding: 40px 36px 32px;
+}
+
+.header h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.header .role {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.header .contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-size: .9rem;
+  color: var(--header-text-muted);
+}
+
+.header .contact-row a {
+  color: var(--header-text-muted);
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.header .contact-row a:hover {
+  color: var(--accent);
+}
+
+.header .contact-row .sep {
+  color: var(--header-text-muted);
+  opacity: .4;
+}
+
+/* Sections */
+.section {
+  padding: 32px 36px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section:last-child {
+  border-bottom: none;
+}
+
+.section h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--primary);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--accent);
+  display: inline-block;
+}
+
+.section p {
+  font-size: .95rem;
+  color: var(--text);
+}
+
+/* Summary */
+.summary p {
+  line-height: 1.7;
+}
+
+/* Experience */
+.exp-item {
+  margin-bottom: 24px;
+}
+
+.exp-item:last-child {
+  margin-bottom: 0;
+}
+
+.exp-item h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.exp-item .meta {
+  font-size: .85rem;
+  color: var(--text-light);
+  margin-bottom: 8px;
+}
+
+.exp-item ul {
+  list-style: none;
+  padding: 0;
+}
+
+.exp-item ul li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 5px;
+  font-size: .92rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.exp-item ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .6em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: .6;
+}
+
+/* Education */
+.edu-item {
+  margin-bottom: 16px;
+}
+
+.edu-item:last-child {
+  margin-bottom: 0;
+}
+
+.edu-item h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.edu-item .meta {
+  font-size: .85rem;
+  color: var(--text-light);
+  margin-bottom: 4px;
+}
+
+.edu-item .coursework {
+  font-size: .9rem;
+  color: var(--text);
+}
+
+/* Skills */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.skill-cat h3 {
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skill-tags span {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: .82rem;
+  border: 1px solid var(--border);
+}
+
+/* Certifications */
+.cert-list {
+  list-style: none;
+  padding: 0;
+}
+
+.cert-list li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 8px;
+  font-size: .92rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.cert-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .55em;
+  width: 8px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.cert-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* ============ PRINT ============ */
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm 18mm;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+    line-height: 1.4;
+  }
+
+  .toolbar { display: none; }
+
+  .container {
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .resume {
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  .header {
+    background: #1a365d !important;
+    color: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    padding: 24px 28px 20px;
+  }
+
+  .header h1 { font-size: 22pt; }
+  .header .role { font-size: 12pt; }
+  .header .contact-row { font-size: 9pt; }
+  .header .contact-row a { color: #cbd5e0 !important; }
+
+  .section {
+    padding: 16px 28px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .section h2 {
+    font-size: 10pt;
+    margin-bottom: 10px;
+    padding-bottom: 4px;
+  }
+
+  .section p, .exp-item ul li, .cert-list li, .edu-item .coursework {
+    font-size: 9.5pt;
+  }
+
+  .exp-item { margin-bottom: 12px; }
+  .exp-item h3 { font-size: 10.5pt; }
+  .exp-item .meta { font-size: 8.5pt; }
+  .exp-item ul li { margin-bottom: 2px; }
+  .exp-item ul li::before { background: #1a365d; }
+
+  .edu-item h3 { font-size: 10.5pt; }
+  .edu-item .meta { font-size: 8.5pt; }
+  .edu-item .coursework { font-size: 9pt; }
+
+  .skills-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .skill-tags span {
+    font-size: 8pt;
+    padding: 2px 8px;
+    background: #f1f5f9;
+    border-color: #e2e8f0;
+  }
+
+  .cert-list li { font-size: 9.5pt; margin-bottom: 3px; }
+  .cert-list li::before { background: #1a365d; }
+
+  a { color: #000 !important; text-decoration: none !important; }
+}
+
+/* ============ RESPONSIVE ============ */
+@media (min-width: 640px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .header .contact-row {
+    gap: 6px 24px;
+  }
+}
+
+@media (min-width: 768px) {
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .header .header-main {
+    flex: 1 1 55%;
+  }
+
+  .header .contact-row {
+    flex: 0 1 auto;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    padding-top: 4px;
+  }
+
+  .header .contact-row .sep {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .header { padding: 28px 20px 24px; }
+  .header h1 { font-size: 1.5rem; }
+  .section { padding: 24px 20px; }
+  .toolbar { padding: 10px 16px; gap: 8px; }
+  .toolbar button { padding: 6px 14px; font-size: .8rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Toolbar -->
+<div class="toolbar">
+  <button onclick="document.documentElement.classList.toggle('dark')" aria-label="Toggle dark mode">&#9681; Dark</button>
+  <button class="btn-primary" onclick="window.print()">&#8680; Print / PDF</button>
+</div>
+
+<!-- Resume -->
+<div class="container">
+  <div class="resume">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-main">
+        <h1>Ahmad Rifqi Abdillah</h1>
+        <p class="role">Curriculum Coordinator &amp; English Educator</p>
+      </div>
+      <div class="contact-row">
+        <span>Pekalongan, Central Java, Indonesia</span>
+        <span class="sep">|</span>
+        <a href="mailto:rifqi@outlook.com">rifqi@outlook.com</a>
+        <span class="sep">|</span>
+        <a href="https://www.linkedin.com/in/ahmad-rifqi-abdillah-451a8b269/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </header>
+
+    <!-- SUMMARY -->
+    <section class="section summary">
+      <h2>Professional Summary</h2>
+      <p>Dedicated education professional dengan komitmen tinggi pada pengembangan kurikulum, implementasi standar mutu (8 SNP), rencana strategis (RKJM), dan integrasi teknologi dalam pembelajaran. Saat ini sedang menempuh studi Pendidikan Bahasa Inggris di Universitas Terbuka dan aktif mengelola program pendidikan serta kewirausahaan lokal di Pekalongan.</p>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section">
+      <h2>Experience</h2>
+
+      <div class="exp-item">
+        <h3>Curriculum Coordinator &amp; Program Developer</h3>
+        <p class="meta">MTs Thibbil Qulub Assimbani, Pekalongan &mdash; 2020 &ndash; Present</p>
+        <ul>
+          <li>Mengembangkan dan mengimplementasikan rencana strategis 5 tahun (RKJM) yang selaras dengan 8 SNP.</li>
+          <li>Merancang serta mengoordinasikan kurikulum studi Islam untuk 200+ siswa.</li>
+          <li>Membuat modul pembelajaran dan alat evaluasi berbasis metodologi HOTS serta inisiatif Kurikulum Merdeka.</li>
+          <li>Mengoordinasikan program kewirausahaan siswa untuk mengasah keterampilan praktis lapangan.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <h3>Islamic Studies Teacher</h3>
+        <p class="meta">MTs Thibbil Qulub Assimbani, Pekalongan &mdash; 2018 &ndash; Present</p>
+        <ul>
+          <li>Mengajar Fiqh dan Studi Islam dengan integrasi teknologi dan pembelajaran berdiferensiasi.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section">
+      <h2>Education</h2>
+
+      <div class="edu-item">
+        <h3>S1 Pendidikan Bahasa Inggris</h3>
+        <p class="meta">Universitas Terbuka &mdash; 2024 &ndash; Present</p>
+        <p class="coursework"><strong>Mata kuliah relevan:</strong> English untuk Bisnis, Sintaksis, Psikologi Perkembangan Peserta Didik, Studi Penerjemahan.</p>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+
+        <div class="skill-cat">
+          <h3>Professional</h3>
+          <div class="skill-tags">
+            <span>Curriculum Development</span>
+            <span>Project Management</span>
+            <span>Quality Assurance</span>
+            <span>Strategic Planning (RKJM)</span>
+            <span>Student Assessment</span>
+          </div>
+        </div>
+
+        <div class="skill-cat">
+          <h3>Digital &amp; Technical</h3>
+          <div class="skill-tags">
+            <span>Excel</span>
+            <span>Word</span>
+            <span>PowerPoint</span>
+            <span>Google Workspace</span>
+            <span>LMS</span>
+            <span>HTML / Web Content</span>
+          </div>
+        </div>
+
+        <div class="skill-cat">
+          <h3>Languages</h3>
+          <div class="skill-tags">
+            <span>Indonesia (Native)</span>
+            <span>English (Professional)</span>
+            <span>Arabic (Basic)</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="section">
+      <h2>Certifications</h2>
+      <ul class="cert-list">
+        <li>English for Business Communication &mdash; Universitas Terbuka (2025)</li>
+        <li>Pelatihan Implementasi Kurikulum Merdeka (2024)</li>
+        <li>Workshop Standar Nasional Pendidikan / 8 SNP (2023)</li>
+      </ul>
+    </section>
+
+  </div>
+</div>
+
+</body>
+</html>
